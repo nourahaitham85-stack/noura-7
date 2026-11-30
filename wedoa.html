@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>هيا نتعلّم الوضوء</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#fdfbf5;--card:#fffefb;--hd:#deede4;--text:#17443c;--sub:#4b6f66;--acc:#247868;--line:#cfe3da;--opt:#f9f7ee;--optl:#e8e2cf;--ok:#2e9e5b;--bad:#d64f4f;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10211d;--card:#17302a;--hd:#1d3b34;--text:#e6f4ee;--sub:#9fc4b8;--acc:#5fc2a9;--line:#2f564b;--opt:#1e3a33;--optl:#355f53;--ok:#5fd18c;--bad:#ff8080;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10211d;--card:#17302a;--hd:#1d3b34;--text:#e6f4ee;--sub:#9fc4b8;--acc:#5fc2a9;--line:#2f564b;--opt:#1e3a33;--optl:#355f53;--ok:#5fd18c;--bad:#ff8080;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;min-height:100vh}
+main{max-width:560px;margin:0 auto;padding:16px}
+.hd{background:var(--hd);border:2px solid var(--line);border-radius:24px;padding:18px;display:flex;align-items:center;gap:14px}
+.drop{width:76px;height:76px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:2.6rem;flex:none}
+.hd small{color:var(--acc);font-weight:700}
+.hd h1{margin:2px 0;font-size:1.7rem}
+.hd p{margin:0;color:var(--sub);font-size:.95rem}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:14px 2px}
+.badge{background:var(--hd);border:1px solid var(--line);color:var(--acc);font-weight:700;border-radius:20px;padding:6px 18px;direction:ltr}
+.nm{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--sub);flex:1;max-width:300px}
+.nm input{flex:1;min-width:0;border:0;border-bottom:2px solid var(--line);background:transparent;color:var(--text);font:inherit;padding:4px}
+.q{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:16px;margin-bottom:14px}
+.qh{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.num{width:42px;height:42px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:800;font-size:1.2rem;flex:none}
+.qh h2{margin:0;font-size:1.2rem}
+.g{display:grid;gap:10px}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+.o{background:var(--opt);border:2px solid var(--optl);border-radius:18px;padding:10px 4px;font:inherit;color:var(--text);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:800}
+.o .ic{font-size:2.6rem;background:var(--card);border-radius:50%;width:70px;height:70px;display:grid;place-items:center}
+.o .sc{font-size:3.4rem;background:var(--hd);border-radius:14px;width:100%;padding:12px 0}
+.o .rd{width:22px;height:22px;border-radius:50%;border:2px solid var(--acc)}
+.o.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 20%,var(--card))}
+.o.ok .rd{background:var(--ok);border-color:var(--ok)}
+.o.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 18%,var(--card));animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.fb{min-height:1.4em;font-weight:800;margin-top:10px;text-align:center}
+.res{text-align:center;display:none;background:var(--hd);border:2px solid var(--line);border-radius:24px;padding:18px}
+.res.on{display:block}.res .st{font-size:2.2rem}
+.btn{border:0;border-radius:14px;background:var(--acc);color:#fff;font:inherit;font-weight:800;padding:11px 24px;cursor:pointer;margin-top:8px}
+.ft{border-top:1px solid var(--line);margin-top:16px;padding-top:10px;color:var(--sub);font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+<div class="hd"><div class="drop">💧</div><div><small>تطبيق تربوي</small><h1>هيا نتعلّم الوضوء</h1><p>اختر صورةً واحدة في كل سؤال.</p></div></div>
+<div class="row"><div class="nm">اسم الطفل:<input id="name" maxlength="30" aria-label="اسم الطفل"></div><span class="badge">KG1 أطفال</span></div>
+
+<section class="q" id="q1"><div class="qh"><span class="num">١</span><h2>ماذا نفعل قبل الصلاة؟</h2></div>
+<div class="g g3">
+<button class="o" data-q="1" data-ok="0"><span class="ic">🌙</span>النوم<span class="rd"></span></button>
+<button class="o" data-q="1" data-ok="1"><span class="ic">💧</span>الوضوء<span class="rd"></span></button>
+<button class="o" data-q="1" data-ok="0"><span class="ic">🏀</span>اللعب<span class="rd"></span></button>
+</div><div class="fb" id="f1"></div></section>
+
+<section class="q" id="q2"><div class="qh"><span class="num">٢</span><h2>أيُّهما نفعله أولًا في الفيديو؟</h2></div>
+<div class="g g2">
+<button class="o" data-q="2" data-ok="1"><span class="sc">🤲</span>غسل الكفّين<span class="rd"></span></button>
+<button class="o" data-q="2" data-ok="0"><span class="sc">🧒</span>مسح الرأس والأذنين<span class="rd"></span></button>
+</div><div class="fb" id="f2"></div></section>
+
+<div class="res" id="res"><div class="st" id="st"></div><h2 id="rt"></h2><p id="rm"></p><button class="btn" id="again">إعادة النشاط ↻</button></div>
+<div class="ft">نشاط متابعة بعد مشاهدة الفيديو</div>
+</main>
+<script>
+var done={1:false,2:false},first={1:true,2:true},score=0;
+var good=["أحسنت! الوضوء قبل الصلاة 💧","أحسنت! نبدأ بغسل الكفّين 🤲"];
+function nm(){var n=document.getElementById("name").value.trim();return n?" يا "+n:""}
+document.querySelectorAll(".o").forEach(function(b){
+ b.onclick=function(){
+  var q=b.dataset.q,f=document.getElementById("f"+q);
+  if(done[q])return;
+  if(b.dataset.ok==="1"){
+   done[q]=true;b.classList.add("ok");if(first[q])score++;
+   f.style.color="var(--ok)";f.textContent="⭐ "+good[q-1];
+   document.querySelectorAll('[data-q="'+q+'"]').forEach(function(x){x.disabled=true});
+   if(done[1]&&done[2])finish();
+  }else{
+   first[q]=false;b.classList.add("bad");b.disabled=true;
+   f.style.color="var(--bad)";f.textContent="حاول مرة أخرى 🌟";
+  }
+ };
+});
+function finish(){
+ var r=document.getElementById("res");r.classList.add("on");
+ document.getElementById("st").textContent=score===2?"⭐⭐":score===1?"⭐":"🌱";
+ document.getElementById("rt").textContent="أحسنت"+nm()+"!";
+ document.getElementById("rm").textContent="أجبت إجابة صحيحة من المحاولة الأولى على "+(score===2?"السؤالين":score===1?"سؤال واحد":"0 سؤال")+" من ٢.";
+ r.scrollIntoView({behavior:"smooth",block:"center"});
+}
+document.getElementById("again").onclick=function(){
+ done={1:false,2:false};first={1:true,2:true};score=0;
+ document.querySelectorAll(".o").forEach(function(x){x.disabled=false;x.classList.remove("ok","bad")});
+ document.getElementById("f1").textContent="";document.getElementById("f2").textContent="";
+ document.getElementById("res").classList.remove("on");window.scrollTo({top:0,behavior:"smooth"});
+};
+</script>
+</body>
+</html>
